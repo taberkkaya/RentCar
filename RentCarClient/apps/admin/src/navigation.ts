@@ -1,0 +1,41 @@
+export interface NavigationModel {
+  title: string;
+  url?: string;
+  icon?: string;
+  haveSubNav?: boolean;
+  subNavs?: NavigationModel[];
+  permission: string;
+}
+
+export const navigation: NavigationModel[] = [
+  {
+    title: 'Dashboaard',
+    url: '/',
+    icon: 'bi-speedometer2',
+    permission: 'dashboard:view',
+  },
+  {
+    title: 'Şubeler',
+    url: '/branches',
+    icon: 'bi-buildings',
+    permission: 'branch:view',
+  },
+  {
+    title: 'Roller',
+    url: '/roles',
+    icon: 'bi-clipboard2-check',
+    permission: 'role:view',
+  },
+  {
+    title: 'Kategoriler',
+    url: '/categories',
+    icon: 'bi-tags',
+    permission: 'category:view',
+  },
+  {
+    title: 'Kullanıcılar',
+    url: '/users',
+    icon: 'bi-people',
+    permission: 'user:view',
+  },
+];

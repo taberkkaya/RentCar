@@ -1,0 +1,79 @@
+<blank
+  [pageTitle]="pageTitle()"
+  pageIcon="bi-zoom-in"
+  [showStatusCheckBox]="false"
+  [showStatus]="true"
+  [status]="data().isActive"
+  [showAudit]="true"
+  [audit]="data()"
+  [loading]="loading()"
+  size="col-md-5"
+>
+  <div class="admin-card">
+    <div class="card-header">
+      <h6><i class="bi bi-info-circle text-primary me-2"></i>Temel Bilgiler</h6>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label class="detail-label">Şube Adı</label>
+          <span class="detail-value"> {{data().name}} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="card-header">
+      <h6>
+        <i class="bi bi-info-circle text-primary me-2"></i>İletişim Bilgileri
+      </h6>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label class="detail-label">Telefon 1</label>
+          <span class="detail-value">
+            +90{{data().contact.phoneNumber1 | mask:'(000) 000 00 00'}}
+          </span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">Telefon 2</label>
+          @if(data().contact.phoneNumber2){
+          <span class="detail-value">
+            +90{{data().contact.phoneNumber2 | mask:'(000) 000 00 00'}}
+          </span>
+          }
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">Email</label>
+          <span class="detail-value"> {{data().contact.email}} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <div class="card-header">
+      <h6>
+        <i class="bi bi-info-circle text-primary me-2"></i>Adres Bilgileri
+      </h6>
+    </div>
+    <div class="card-body">
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label class="detail-label">Şehir</label>
+          <span class="detail-value"> {{data().address.city}} </span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">İlçe</label>
+          <span class="detail-value"> {{data().address.district}} </span>
+        </div>
+        <div class="detail-item">
+          <label class="detail-label">Açık Adres</label>
+          <span class="detail-value"> {{data().address.fullAddress}} </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</blank>

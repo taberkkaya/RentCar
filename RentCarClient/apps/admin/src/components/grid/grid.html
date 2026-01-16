@@ -1,0 +1,101 @@
+<title>RentCar | {{pageTitle()}}</title>
+<flexi-grid
+  [data]="data()"
+  [total]="total()"
+  [dataBinding]="true"
+  language="tr"
+  [showCaption]="true"
+  [captionTitle]="captionTitle()"
+  [loading]="loading()"
+  [stickyCommandColumn]="true"
+  [customColumns]="columns()"
+  (dataStateChange)="dataStateChange($event)"
+  [commandColumnWidth]="commandColumnWidth()"
+  [showIndex]="showIndex()"
+>
+  <ng-template flexiGridCaptionCommandTemplate>
+    @if(commandTemplateRef() !== undefined){
+    <ng-container *ngTemplateOutlet="commandTemplateRef()!;"></ng-container>
+    }
+    @if(checkPermission(addOptions().permission)){
+      <flexi-button
+        btnColor="primary"
+        btnIcon="add"
+        title="Ekle"
+        flexiTooltip
+        [routerLink]="this.addOptions().url"
+      ></flexi-button>
+    }
+  </ng-template>
+
+  <ng-content />
+
+  @if(showAudit()){
+  <flexi-grid-column
+    field="isActive"
+    title="Aktif Mi?"
+    filterType="boolean"
+    [booleanData]="['Aktif','Pasif']"
+    textAlign="center"
+  ></flexi-grid-column>
+  <flexi-grid-column
+    field="createdAt"
+    title="Oluşturulma Tarihi"
+    filterType="date-time"
+    format="dd MMM yyyy HH:mm:ss"
+  ></flexi-grid-column>
+  <flexi-grid-column
+    field="createdFullName"
+    title="Oluşturan"
+  ></flexi-grid-column>
+  <flexi-grid-column
+    field="updatedAt"
+    title="Güncellenme Tarihi"
+    filterType="date-time"
+    format="dd MMM yyyy HH:mm:ss"
+  ></flexi-grid-column>
+  <flexi-grid-column
+    field="updatedFullName"
+    title="Güncelleyen"
+  ></flexi-grid-column>
+  }
+  <ng-template flexiGridColumnCommandTemplate let-item>
+    @if(columnCommandTemplateRef() !== undefined){
+    <ng-container
+      *ngTemplateOutlet="columnCommandTemplateRef()!; context:{ $implicit: item}"
+    ></ng-container>
+    }
+    @if(checkPermission(detailOptions().permission)){
+      <flexi-button
+        btnColor="indigo"
+        btnIcon="zoom_in"
+        title="Detay"
+        btnSize="small"
+        flexiTooltip=""
+        [routerLink]="[this.detailOptions().url, item.id]"
+      ></flexi-button>
+    }
+    @if(checkPermission(editOptions().permission)){
+      <flexi-button
+        btnColor="info"
+        btnIcon="edit"
+        title="Güncelle"
+        btnSize="small"
+        flexiTooltip=""
+        [routerLink]="[this.editOptions().url, item.id]"
+      ></flexi-button>
+    }
+    @if(checkPermission(deleteOptions().permission)){
+      <flexi-button
+        btnColor="danger"
+        btnIcon="delete"
+        title="Sil"
+        btnSize="small"
+        flexiTooltip=""
+        (click)="delete(item.id)"
+      ></flexi-button>
+    }
+  </ng-template>
+</flexi-grid>
+<!-- <blank pageTitle="Şubeler" pageIcon="bi-buildings">
+</blank> -->

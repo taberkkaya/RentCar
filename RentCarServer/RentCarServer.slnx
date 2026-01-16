@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RentCarServer.Application/RentCarServer.Application.csproj" Id="b38fc00d-11d3-45d7-89c8-4aa4a842ecce" />
+    <Project Path="src/RentCarServer.Domain/RentCarServer.Domain.csproj" Id="660255ce-c71f-4461-985e-b262db91b3fc" />
+    <Project Path="src/RentCarServer.Infrastructure/RentCarServer.Infrastructure.csproj" Id="f133fe1a-9680-4d3b-a6f4-11b5019c1d5b" />
+    <Project Path="src/RentCarServer.WebAPI/RentCarServer.WebAPI.csproj" Id="958a3520-439d-4714-83ca-4d9c1b2b0095" />
+  </Folder>
+</Solution>

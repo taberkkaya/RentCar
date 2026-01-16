@@ -1,0 +1,35 @@
+<grid
+  pageTitle="Şubeler"
+  endpoint="/rent/odata/branches"
+  [addOptions]="{url: '/branches/add', permission: 'branch:create'}"
+  [editOptions]="{url: '/branches/edit', permission: 'branch:edit'}"
+  [detailOptions]="{url: '/branches/detail', permission: 'branch:view'}"
+  [deleteOptions]="{url: '/rent/branches', permission: 'branch:delete'}"
+  [breadcrumbs]="breadcrumbs()"
+  commandColumnWidth="200px"
+  [showIndex]="true"
+  captionTitle="Şube Listesi"
+>
+  <flexi-grid-column field="name" title="Şube Adı"></flexi-grid-column>
+  <flexi-grid-column field="contact.phoneNumber1" title="Telefon 1">
+    <ng-template flexiGridCellTemplate let-item>
+      <span>+90 {{item.contact.phoneNumber1 | mask: '(000) 000 00 00'}} </span>
+    </ng-template>
+  </flexi-grid-column>
+  <flexi-grid-column field="contact.phoneNumber2" title="Telefon 2">
+    <ng-template flexiGridCellTemplate let-item>
+      @if(item.contact.phoneNumber2){
+      <span>+90 {{item.contact.phoneNumber2 | mask: '(000) 000 00 00'}} </span>
+      }
+    </ng-template>
+  </flexi-grid-column>
+  <flexi-grid-column field="contact.email" title="Email"></flexi-grid-column>
+  <flexi-grid-column field="address.city" title="Şehir"></flexi-grid-column>
+  <flexi-grid-column field="address.district" title="İlçe"></flexi-grid-column>
+  <flexi-grid-column
+    field="address.fullAddress"
+    title="Açık Adres"
+  ></flexi-grid-column>
+</grid>
+<!-- <blank pageTitle="Şubeler" pageIcon="bi-buildings">
+</blank> -->
